@@ -8,6 +8,7 @@ import { TransferFunds } from "@/components/transfer";
 import { LogoutButton } from "@/components/logout";
 import { LoginButton } from "@/components/login";
 import { Activity } from "@/components/activity";
+import { DelegatedSigner } from "@/components/delegated-signer";
 
 export function HomeContent() {
   const { wallet, status: walletStatus } = useWallet();
@@ -95,6 +96,7 @@ export function HomeContent() {
                         : ""}
                     </span>
                     <button
+                      type="button"
                       onClick={async () => {
                         if (!walletAddress) return;
                         try {
@@ -147,9 +149,17 @@ export function HomeContent() {
             </div>
           </div>
 
-          {/* Transfer Funds Section */}
-          <div className="bg-white rounded-2xl border shadow-sm p-6">
-            <TransferFunds />
+          {/* Transfer & Delegated Signer Column */}
+          <div className="flex flex-col gap-6">
+            {/* Transfer Funds Section */}
+            <div className="bg-white rounded-2xl border shadow-sm p-6">
+              <TransferFunds />
+            </div>
+
+            {/* Delegated Signer Section */}
+            <div className="bg-white rounded-2xl border shadow-sm p-6">
+              <DelegatedSigner />
+            </div>
           </div>
 
           <Activity />
